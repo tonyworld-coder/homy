@@ -1,0 +1,5 @@
+/config/database.php
+/config/paystack.php
+/uploads/
+/documents/
+/replace_db.php
