@@ -1,6 +1,6 @@
 <?php
 require_once('../controller/auth/auth.php');
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../homyDbConfig.php';
 
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header("Location: ./dashboard.php?error=access_denied");

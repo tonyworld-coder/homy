@@ -1,6 +1,6 @@
 <?php
 require_once('../controller/auth/auth.php');
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../homyDbConfig.php';
 require_once __DIR__ . '/../controller/listing/price.php';
 
 $userId = (int) $_SESSION['user_id'];

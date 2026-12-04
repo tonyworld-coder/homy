@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../homyDbConfig.php';
 
 header('Content-Type: application/json');
 ob_clean(); // 🔥 prevent hidden output

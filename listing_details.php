@@ -4,7 +4,7 @@ session_start();
 require_once __DIR__ . '/controller/auth/remember.php';
 
 // CALL TO DATABASE
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/homyDbConfig.php';
 require_once __DIR__ . '/controller/listing/price.php';
 
 // Generate CSRF token

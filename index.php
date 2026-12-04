@@ -10,7 +10,7 @@ if (empty($_SESSION['csrf_token'])) {
 $reset_success = isset($_GET['reset']);
 $reset_email = $_GET['email'] ?? '';
 
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/homyDbConfig.php';
 require_once __DIR__ . '/controller/listing/price.php';
 
 $homeCount = (int) $conn->query("SELECT COUNT(*) c FROM properties WHERE status='approved' AND deleted_at IS NULL")->fetch_assoc()['c'];

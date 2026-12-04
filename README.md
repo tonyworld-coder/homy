@@ -2,7 +2,7 @@
 
 Property marketplace for Nigeria: landlords publish homes for rent or sale, tenants inspect them, and payments run through **Paystack**. Built as a **PHP and MySQL** application with a dashboard for landlords, tenants, and admins.
 
-This repository is prepared for **portfolio and HR review**. Live keys, the database password, listing photos, and ownership documents are **not** included.
+This repository is prepared for **portfolio and HR review**. Paystack keys, listing photos, and ownership documents are **not** included. The MySQL connection used on this computer is in `homyDbConfig.php`.
 
 ---
 
@@ -30,9 +30,10 @@ This repository is prepared for **portfolio and HR review**. Live keys, the data
 ```
 homy/
 ├── index.php, listing.php, listing_details.php   # Public site
+├── homyDbConfig.php    # MySQL connection used by every page
 ├── dashboard/          # Landlord, tenant, and admin pages
 ├── controller/         # Auth, listings, payments, admin actions
-├── config/             # Example database, app, and Paystack settings
+├── config/             # App settings and Paystack example
 ├── database/schema.sql # Empty schema for a new database
 ├── css/, js/, images/  # Front-end assets
 └── uploads/, documents/  # Created at runtime; not committed
@@ -46,13 +47,11 @@ homy/
 
 ```powershell
 # From the repo folder
-copy config\database.example.php config\database.php
 copy config\paystack.example.php config\paystack.php
-# Edit database.php with your MySQL user, password, and database name.
 # Import the schema, then open the site.
 ```
 
-Import `database/schema.sql` into a database named `homy` (or the name you set in `config/database.php`).
+`homyDbConfig.php` connects to MySQL on `localhost` as `root`, with no password, and the database name `homy`. That matches a default Laragon install. On another machine, edit that file. Import `database/schema.sql` into the `homy` database.
 
 With Laragon, put the project in `www/homy` and open `http://localhost/homy`.
 
@@ -64,7 +63,7 @@ To take real payments, paste your Paystack test keys into `config/paystack.php`.
 
 ## Deploying later
 
-1. Upload the code. Do not upload `config/database.php` or `config/paystack.php` from your PC if they contain local secrets. Create those two files on the server from the `.example` copies.
+1. Upload the code. Edit `homyDbConfig.php` with the host’s MySQL user, password, and database name. Create `config/paystack.php` on the server from `config/paystack.example.php`.
 2. Import `database/schema.sql`.
 3. Set `base_url` in `config/app.php` to the live address, for example `https://yourdomain.com`.
 4. If the host does not deliver PHP `mail()`, fill the SMTP fields in `config/app.php`. Verification and password-reset emails use that configuration.
@@ -74,9 +73,10 @@ To take real payments, paste your Paystack test keys into `config/paystack.php`.
 
 ## Security and configuration
 
-- `config/database.php` and `config/paystack.php` are gitignored. Commit only the `.example` files.
+- Every page loads `homyDbConfig.php` from the project root. The copy in this repo is the local Laragon login (`root`, empty password, database `homy`).
+- `config/paystack.php` is gitignored. Commit only `config/paystack.example.php`.
 - `uploads/` and `documents/` are gitignored. Ownership files are blocked from direct web access by `documents/.htaccess` and are served through a logged-in controller.
-- Never commit payment keys, database passwords, or user documents.
+- Do not commit payment keys or user documents.
 
 ---
 
